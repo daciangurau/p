@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "1. Start Server",
+            "program": "${workspaceFolder}/LostInForest/server.js",
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**"]
+        },
+        {
+            "type": "pwa-chrome",
+            "request": "launch",
+            "name": "2. Open Game Browser",
+            "url": "http://localhost:3333",
+            "webRoot": "${workspaceFolder}/LostInForest"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "PLAY LOST IN FOREST",
+            "configurations": ["1. Start Server", "2. Open Game Browser"],
+            "stopAll": true
+        }
+    ]
+}

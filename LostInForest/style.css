@@ -1,0 +1,125 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#instructions {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border: 1px solid #444;
+    cursor: pointer;
+    user-select: none;
+    z-index: 100;
+}
+
+#instructions h1 {
+    margin: 0 0 10px;
+    font-size: 36px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+#instructions p {
+    font-size: 18px;
+    margin: 5px;
+}
+
+/* Axe button styling: larger, clearer touch target */
+#axe-button {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 110px;
+    height: 110px;
+    background: rgba(180, 120, 80, 0.6);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 64px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    z-index: 50;
+    box-shadow: 0 0 20px rgba(180, 120, 80, 0.5);
+}
+
+#axe-button:hover {
+    background: rgba(180, 120, 80, 0.8);
+    transform: scale(1.06);
+}
+
+#axe-button:active {
+    transform: scale(0.95);
+    background: rgba(180, 120, 80, 0.9);
+}
+
+/* Pickup button styling: larger, clearer touch target */
+#pickup-button {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 110px;
+    height: 110px;
+    background: rgba(100, 200, 100, 0.6);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 64px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    z-index: 50;
+    box-shadow: 0 0 20px rgba(100, 200, 100, 0.5);
+}
+
+#pickup-button:hover {
+    background: rgba(100, 200, 100, 0.8);
+    transform: scale(1.06);
+}
+
+#pickup-button:active {
+    transform: scale(0.95);
+    background: rgba(100, 200, 100, 0.9);
+}
+
+/* Drop button styling: larger, clearer touch target */
+#drop-button {
+    position: absolute;
+    bottom: 160px;
+    right: 30px;
+    width: 110px;
+    height: 110px;
+    background: rgba(200, 100, 100, 0.6);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 56px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    z-index: 50;
+    box-shadow: 0 0 20px rgba(200, 100, 100, 0.5);
+}
+
+#drop-button:hover {
+    background: rgba(200, 100, 100, 0.8);
+    transform: scale(1.06);
+}
+
+#drop-button:active {
+    transform: scale(0.95);
+    background: rgba(200, 100, 100, 0.9);
+}

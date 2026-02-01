@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost in Forest</title>
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            font-family: 'Courier New', Courier, monospace;
+            background: black;
+        }
+        #instructions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            cursor: pointer;
+            border: 2px solid white;
+        
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(100, 200, 100, 0.6);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            z-index: 50;
+            box-shadow: 0 0 20px rgba(100, 200, 100, 0.5);
+        }
+        #pickup-button:hover {
+            background: rgba(100, 200, 100, 0.8);
+            transform: scale(1.1);
+        }
+        #pickup-button:active {
+            transform: scale(0.95);
+            background: rgba(100, 200, 100, 0.9);
+        }
+        #drop-button {
+            position: absolute;
+            bottom: 130px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(200, 100, 100, 0.6);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            z-index: 50;
+            box-shadow: 0 0 20px rgba(200, 100, 100, 0.5);
+        }
+        #drop-button:hover {
+            background: rgba(200, 100, 100, 0.8);
+            transform: scale(1.1);
+        }
+        #drop-button:active {
+            transform: scale(0.95);
+            background: rgba(200, 100, 100, 0.9);
+        }
+        #find-button {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(100, 150, 200, 0.6);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            z-index: 50;
+            box-shadow: 0 0 20px rgba(100, 150, 200, 0.5);
+        }
+        #find-button:hover {
+            background: rgba(100, 150, 200, 0.8);
+            transform: scale(1.1);
+        }
+        #find-button:active {
+            transform: scale(0.95);
+            background: rgba(100, 150, 200, 0.9);
+        }
+        #compass-indicator {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            z-index: 40;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        #compass-indicator.active {
+            opacity: 1;
+        }
+        #compass-indicator.good-direction {
+            border-color: rgba(80, 170, 255, 0.95);
+            box-shadow: 0 0 18px rgba(80, 170, 255, 0.7);
+            background: rgba(50, 120, 200, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div id="instructions">
+        <h1>Lost in Forest</h1>
+        <p>Click to Play</p>
+        <p>W, A, S, D / Arrows - Move</p>
+        <p>Mouse - Look Around</p>
+        <p>Left Click / Axe Button - Chop Trees</p>
+    </div>
+    
+    <div id="crosshair">+</div>
+    
+    
+    <div id="axe-button">🪓</div>
+    
+    <div id="pickup-button" style="display: none;">
+        ✋
+    </div>
+    
+    <div id="drop-button" style="display: none;">
+        ⬇️
+    </div>
+    
+    
+    
+    <!-- Import maps polyfill -->
+    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
